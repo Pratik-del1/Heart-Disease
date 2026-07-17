@@ -68,7 +68,10 @@ sns.heatmap(
 plt.xlabel("Predicted")
 plt.ylabel("Actual")
 plt.title("Confusion Matrix")
+plt.tight_layout()
+plt.savefig("Heart_Disease/reports/confusion_matrix.png")
 plt.show()
+plt.close()
 
 RocCurveDisplay.from_predictions(
     y_test,
@@ -76,7 +79,10 @@ RocCurveDisplay.from_predictions(
 )
 
 plt.title("ROC Curve")
+plt.tight_layout()
+plt.savefig("Heart_Disease/reports/roc_curve.png")
 plt.show()
+plt.close()
 
 model = pipeline.named_steps["model"]
 importance = model.feature_importances_
@@ -88,7 +94,6 @@ feature_names = pipeline.named_steps[
 importance_df = pd.DataFrame({
 
     "Feature": feature_names,
-
     "Importance": importance
 
 })
@@ -100,22 +105,18 @@ importance_df = importance_df.sort_values(
 
 plt.figure(figsize=(10,8))
 sns.barplot(
-
     data=importance_df.head(20),
-
     x="Importance",
-
     y="Feature"
-
 )
 
 plt.title("Top 20 Feature Importances")
+plt.tight_layout()
+plt.savefig("Heart_Disease/reports/feature_importance.png")
 plt.show()
+plt.close()
 
 importance_df.to_csv(
     "Heart_Disease/reports/feature_importance.csv",
     index=False
 )
-
-plt.savefig("Heart_Disease/reports/confusion_matrix.png")
-plt.savefig("Heart_Disease/reports/roc_curve.png")
